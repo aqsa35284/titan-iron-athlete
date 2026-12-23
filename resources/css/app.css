@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+
+    --color-obsidian: #09090B;
+    --color-charcoal: #121216;
+    --color-surface: #18181F;
+    --color-surface-elevated: #21212B;
+    --color-gold: #C9A24B;
+    --color-gold-bright: #E5C675;
+    --color-gold-deep: #8C6A20;
+    --color-ivory: #F5F3EE;
+    --color-stone: #A39E93;
+}
+
+@layer base {
+    html {
+        scroll-padding-top: 5rem;
+        background-color: #09090B;
+        color: #F5F3EE;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: #09090B;
+        color: #F5F3EE;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+    }
+
+    :focus-visible {
+        outline: 2px solid #E5C675;
+        outline-offset: 2px;
+    }
+}
+
+.font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+}
+
+.gold-gradient-text {
+    background: linear-gradient(135deg, #F4DF9E 0%, #C9A24B 48%, #987324 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.gold-border-glow {
+    border-color: rgba(201, 162, 75, 0.32);
+    box-shadow: 0 0 0 1px rgba(201, 162, 75, 0.08), 0 24px 60px -24px rgba(0, 0, 0, 0.85);
+}
