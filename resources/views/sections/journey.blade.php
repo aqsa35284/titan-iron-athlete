@@ -21,38 +21,71 @@
         </div>
 
         @if($preview)
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
-                @forelse($journeyEntries->take(3) as $entry)
-                    <article class="rounded-2xl border border-white/10 bg-surface overflow-hidden flex flex-col hover:border-gold/45 transition">
-                        @if($entry->image_path)
-                            <div class="aspect-[4/3] bg-charcoal overflow-hidden">
-                                <img
-                                    src="{{ $assetResolver->url($entry->image_path) }}"
-                                    alt="{{ $entry->title }}"
-                                    width="1200"
-                                    height="800"
-                                    loading="lazy"
-                                    class="w-full h-full object-cover hover:scale-105 transition duration-500"
-                                >
+            @if($journeyEntries->isEmpty())
+                <p class="text-stone text-sm text-center">Journey milestones will appear here once published.</p>
+            @else
+                <div class="card-grid-centered">
+                    @foreach($journeyEntries->take(3) as $entry)
+                        <article class="rounded-2xl border border-white/10 bg-surface overflow-hidden flex flex-col hover:border-gold/45 transition">
+                            @if($entry->image_path)
+                                <div class="aspect-[4/3] bg-charcoal overflow-hidden">
+                                    <img
+                                        src="{{ $assetResolver->url($entry->image_path) }}"
+                                        alt="{{ $entry->title }}"
+                                        width="1200"
+                                        height="800"
+                                        loading="lazy"
+                                        class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                                    >
+                                </div>
+                            @endif
+                            <div class="p-6 space-y-3 flex-1 flex flex-col">
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="font-display text-3xl text-gold leading-none">{{ $entry->year }}</span>
+                                    @if($entry->milestone_metric)
+                                        <span class="px-2.5 py-0.5 rounded-full border border-gold/35 bg-gold/10 text-[10px] font-semibold uppercase tracking-wider text-gold-bright">
+                                            {{ $entry->milestone_metric }}
+                                        </span>
+                                    @endif
+                                </div>
+                                <h3 class="text-xl font-bold text-ivory leading-snug">{{ $entry->title }}</h3>
+                                <p class="text-sm text-stone leading-relaxed line-clamp-3">{{ $entry->body }}</p>
                             </div>
+                        </article>
+                    @endforeach
+                </div>
+            @endif
+        @elseif($journeyEntries->count() === 1)
+            @php $entry = $journeyEntries->first(); @endphp
+            <article class="max-w-3xl mx-auto rounded-2xl border border-white/10 bg-surface overflow-hidden gold-border-glow">
+                @if($entry->image_path)
+                    <img
+                        src="{{ $assetResolver->url($entry->image_path) }}"
+                        alt="{{ $entry->title }}"
+                        width="1200"
+                        height="800"
+                        loading="lazy"
+                        class="w-full aspect-[3/2] object-cover"
+                    >
+                @endif
+                <div class="p-6 sm:p-8 space-y-3 text-center">
+                    <div class="inline-flex items-center justify-center gap-3">
+                        <span class="font-display text-4xl sm:text-5xl text-gold leading-none">{{ $entry->year }}</span>
+                        @if($entry->milestone_metric)
+                            <span class="px-3 py-1 rounded-full border border-gold/40 bg-gold/10 text-[11px] font-semibold uppercase tracking-wider text-gold-bright">
+                                {{ $entry->milestone_metric }}
+                            </span>
                         @endif
-                        <div class="p-6 space-y-3 flex-1 flex flex-col">
-                            <div class="flex items-center justify-between gap-3">
-                                <span class="font-display text-3xl text-gold leading-none">{{ $entry->year }}</span>
-                                @if($entry->milestone_metric)
-                                    <span class="px-2.5 py-0.5 rounded-full border border-gold/35 bg-gold/10 text-[10px] font-semibold uppercase tracking-wider text-gold-bright">
-                                        {{ $entry->milestone_metric }}
-                                    </span>
-                                @endif
-                            </div>
-                            <h3 class="text-xl font-bold text-ivory leading-snug">{{ $entry->title }}</h3>
-                            <p class="text-sm text-stone leading-relaxed line-clamp-3">{{ $entry->body }}</p>
-                        </div>
-                    </article>
-                @empty
-                    <p class="text-stone text-sm">Journey milestones will appear here once published.</p>
-                @endforelse
-            </div>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-ivory">{{ $entry->title }}</h3>
+                    @if($entry->subtitle)
+                        <p class="text-sm font-medium text-gold/90">{{ $entry->subtitle }}</p>
+                    @endif
+                    <p class="text-sm sm:text-base text-stone leading-relaxed max-w-2xl mx-auto">
+                        {{ $entry->body }}
+                    </p>
+                </div>
+            </article>
         @else
             <div class="relative space-y-12 before:hidden lg:before:block before:absolute before:left-1/2 before:top-0 before:bottom-0 before:w-px before:bg-gradient-to-b before:from-gold/60 before:via-white/15 before:to-transparent">
                 @forelse($journeyEntries as $index => $entry)
@@ -92,7 +125,7 @@
                         </div>
                     </article>
                 @empty
-                    <p class="text-stone text-sm">Journey milestones will appear here once published.</p>
+                    <p class="text-stone text-sm text-center">Journey milestones will appear here once published.</p>
                 @endforelse
             </div>
         @endif

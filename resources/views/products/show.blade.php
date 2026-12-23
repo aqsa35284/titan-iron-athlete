@@ -300,7 +300,7 @@
     @if($relatedProducts->isNotEmpty())
         <section class="pt-10 border-t border-white/10 space-y-8">
             <x-section-heading eyebrow="Complete the Kit" title="RELATED GEAR" />
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="card-grid-centered">
                 @foreach($relatedProducts as $related)
                     <x-product-card :product="$related" />
                 @endforeach

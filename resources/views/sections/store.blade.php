@@ -131,16 +131,18 @@
         </form>
         @endunless
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
-            @forelse($products as $product)
-                <x-product-card :product="$product" />
-            @empty
-                <div class="col-span-full rounded-2xl border border-white/10 bg-surface p-10 text-center space-y-3">
-                    <p class="text-ivory font-semibold">No products match your current search or filters.</p>
-                    <x-button href="{{ route($storeRoute) }}{{ $storeHash }}" variant="secondary">View All Products</x-button>
-                </div>
-            @endforelse
-        </div>
+        @if($products->isEmpty())
+            <div class="max-w-xl mx-auto rounded-2xl border border-white/10 bg-surface p-10 text-center space-y-3">
+                <p class="text-ivory font-semibold">No products match your current search or filters.</p>
+                <x-button href="{{ route($storeRoute) }}{{ $storeHash }}" variant="secondary">View All Products</x-button>
+            </div>
+        @else
+            <div class="card-grid-centered">
+                @foreach($products as $product)
+                    <x-product-card :product="$product" />
+                @endforeach
+            </div>
+        @endif
 
         @if($preview && ! $hasActiveFilter)
             <div class="text-center pt-4">

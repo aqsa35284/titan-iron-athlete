@@ -20,7 +20,7 @@
         </div>
 
         {{-- 3 Tier Packages --}}
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-8 items-stretch">
+        <div class="card-grid-centered">
             @foreach($coachingPackages as $key => $pkg)
                 @php $isFeatured = (bool) ($pkg['featured'] ?? false); @endphp
                 <article class="relative rounded-2xl border {{ $isFeatured ? 'border-gold bg-surface shadow-[0_0_40px_rgba(201,162,75,0.12)]' : 'border-white/10 bg-surface/90' }} p-6 sm:p-7 flex flex-col justify-between gap-6">

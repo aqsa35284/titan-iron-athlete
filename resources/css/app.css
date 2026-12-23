@@ -57,3 +57,29 @@
     border-color: rgba(201, 162, 75, 0.32);
     box-shadow: 0 0 0 1px rgba(201, 162, 75, 0.08), 0 24px 60px -24px rgba(0, 0, 0, 0.85);
 }
+
+.card-grid-centered {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.card-grid-centered > * {
+    width: 100%;
+    max-width: 28rem;
+}
+
+@media (min-width: 640px) {
+    .card-grid-centered > * {
+        width: calc(50% - 0.75rem);
+        max-width: 26rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .card-grid-centered > * {
+        width: calc(33.333333% - 1rem);
+        max-width: 26rem;
+    }
+}

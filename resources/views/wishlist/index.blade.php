@@ -35,7 +35,7 @@
             </div>
         </div>
     @else
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="card-grid-centered">
             @foreach($products as $product)
                 @php
                     $defaultVariant = $product->activeVariants->firstWhere('stock_quantity', '>', 0)

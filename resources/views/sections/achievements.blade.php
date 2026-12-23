@@ -24,13 +24,15 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
-            @forelse($visibleAchievements as $achievement)
-                <x-achievement-card :achievement="$achievement" :compact="$preview" />
-            @empty
-                <p class="text-stone text-sm">Verified achievements will appear here.</p>
-            @endforelse
-        </div>
+        @if($visibleAchievements->isEmpty())
+            <p class="text-stone text-sm text-center">Verified achievements will appear here.</p>
+        @else
+            <div class="card-grid-centered">
+                @foreach($visibleAchievements as $achievement)
+                    <x-achievement-card :achievement="$achievement" :compact="$preview" />
+                @endforeach
+            </div>
+        @endif
 
         @if($preview && $achievements->count() > 3)
             <div class="text-center pt-2">
