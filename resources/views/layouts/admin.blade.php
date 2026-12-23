@@ -53,12 +53,16 @@
         <header class="border-b border-white/10 bg-charcoal/70 px-6 py-4 flex items-center justify-between gap-4">
             <div class="flex items-center gap-4">
                 <h1 class="font-display text-2xl tracking-wide text-ivory">@yield('heading', 'Admin Console')</h1>
-                <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-gold/15 text-gold border border-gold/30">
-                    Asset Mode: {{ $assetResolver->mode() }}
+                <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-emerald-950/50 text-emerald-300 border border-emerald-500/30">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                    <span>Storefront Online</span>
                 </span>
             </div>
             <div class="flex items-center gap-3 text-xs text-stone">
-                <span>{{ auth()->user()->name }}</span>
+                <span class="w-8 h-8 rounded-full border border-gold/40 bg-gold/15 text-gold font-bold flex items-center justify-center uppercase">
+                    {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                </span>
+                <span class="hidden sm:inline font-medium text-ivory">{{ auth()->user()->name }}</span>
                 <a href="{{ route('home') }}" class="lg:hidden px-3 py-1.5 rounded border border-white/15 text-ivory">Storefront</a>
             </div>
         </header>

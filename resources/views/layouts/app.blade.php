@@ -154,8 +154,8 @@
                 <p class="text-sm text-stone max-w-md leading-relaxed">
                     Forged under heavy iron and championship stage lights. Built with Laravel, Blade, HTML5 Canvas, and GSAP ScrollTrigger.
                 </p>
-                <p class="text-xs text-stone/70 uppercase tracking-widest">
-                    Active Asset Mode: <span class="text-gold font-semibold">{{ strtoupper($assetResolver->mode()) }}</span>
+                <p class="text-xs text-gold/90 font-medium uppercase tracking-[0.18em]">
+                    Nationwide Dispatch &bull; JazzCash &bull; Easypaisa &bull; NayaPay &bull; COD
                 </p>
             </div>
             <div>
